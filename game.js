@@ -78,7 +78,7 @@ function finish(){
  screen("end");let hi=0,lo=0;scores.forEach((s,i)=>{if(s>scores[hi])hi=i;if(s<scores[lo])lo=i});
  const tot=scores.reduce((a,b)=>a+b,0);
  $("endTitle").textContent=tot>=36?"A life with a strong foundation.":"A life with its own priorities.";
- $("endCopy").textContent=`Your class put the most weight on ${NEEDS[hi].toLowerCase()} and the least on ${NEEDS[lo].toLowerCase()}. Was that deliberate? Did a lower need get skipped to chase a higher one? That tension is what Maslow's theory helps us talk about.`;
+ $("endCopy").textContent=`You put the most weight on ${NEEDS[hi].toLowerCase()} and the least on ${NEEDS[lo].toLowerCase()}. Was that deliberate? Did a lower need get skipped to chase a higher one? That tension is what Maslow's theory helps us talk about.`;
  $("endBars").innerHTML=NEEDS.map((n,i)=>`<div class="row"><div><span>${n}</span><span>${scores[i]}/9</span></div><i><u style="width:${scores[i]/9*100}%;background:${RAMP[i]}"></u></i></div>`).join("");
  beep(784,.3,"triangle");
 }
