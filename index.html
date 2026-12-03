@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Life: a game about what people need</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b class="logo">Good Life</b>
+  <div class="tools">
+    <button class="ghost" id="sndBtn" aria-pressed="true">Sound on</button>
+    <button class="ghost" id="bigBtn" aria-pressed="false">Projector mode</button>
+  </div>
+</header>
+
+<main>
+<!-- INTRO -->
+<section id="intro" class="screen on">
+  <div class="slide on" data-s="title">
+    <p class="kicker">Management class presentation</p>
+    <h1>Group 8</h1>
+    <ul class="members">
+      <li>Muhammad Tayyab Latif</li>
+      <li>Muhammad Ahmad</li>
+      <li>Khadija Zargham</li>
+      <li>Marium Zahra</li>
+      <li>Sheza Abbasi</li>
+    </ul>
+    <p class="body">Press next to begin.</p>
+  </div>
+  <div class="slide" data-s="0">
+    <p class="kicker">The theory behind the game</p>
+    <h1>Maslow's hierarchy <em>of needs</em></h1>
+    <p class="lead">In 1943 the psychologist Abraham Maslow published <i>A Theory of Human Motivation</i>. His idea: people are driven by needs, and those needs come in layers.</p>
+    <p class="body">Basic needs such as food and safety tend to pull hardest until they are reasonably met. After that, higher needs like respect and purpose start to matter more. Real life is messier than a ladder, and people chase several needs at once, but the order is a useful way to ask: what does this person need right now?</p>
+  </div>
+  <div class="slide" data-s="1">
+    <p class="kicker">The hierarchy</p>
+    <h2>Five levels, built from the bottom up</h2>
+    <div class="pyr" id="pyr">
+      <div class="lv l5"><span>5 Self-actualisation</span></div>
+      <div class="lv l4"><span>4 Esteem</span></div>
+      <div class="lv l3"><span>3 Love and belonging</span></div>
+      <div class="lv l2"><span>2 Safety</span></div>
+      <div class="lv l1"><span>1 Physiological</span></div>
+    </div>
+  </div>
+  <div class="slide" data-s="2">
+    <p class="kicker">The chart</p>
+    <h2>What each level means at work</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Level</th><th>What it means</th><th>At work</th><th>A manager can</th></tr></thead>
+      <tbody>
+      <tr><th class="t1">1 Physiological</th><td>Food, water, sleep, shelter</td><td>Fair pay, breaks, a decent workspace</td><td>Pay a living wage, protect rest time</td></tr>
+      <tr><th class="t2">2 Safety</th><td>Security, stability, health</td><td>Job security, clear rules, health cover</td><td>Give clear contracts and predictable schedules</td></tr>
+      <tr><th class="t3">3 Belonging</th><td>Friends, community, acceptance</td><td>Team spirit, inclusion</td><td>Build team rituals and mentoring</td></tr>
+      <tr><th class="t4">4 Esteem</th><td>Respect, achievement, confidence</td><td>Credit, responsibility</td><td>Recognise work publicly, offer stretch tasks</td></tr>
+      <tr><th class="t5">5 Self-actualisation</th><td>Purpose, growth, creativity</td><td>Meaningful work, learning</td><td>Allow autonomy and growth paths</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="slide" data-s="3">
+    <p class="kicker">How to play</p>
+    <h2>You are steering Alex's first year in a new city</h2>
+    <ol class="how">
+      <li>Fifteen moments, three for each level of the hierarchy.</li>
+      <li>Talk it through as a class, tap an option, then lock in the vote.</li>
+      <li>Alex walks to the next place and the story reacts. Use the arrow keys or the on-screen arrows to wander around first.</li>
+      <li>Some moments are dilemmas where two needs compete. There may be no single right answer.</li>
+    </ol>
+  </div>
+  <div class="nav">
+    <button class="ghost" id="backBtn">Back</button>
+    <div class="dots" id="introDots"></div>
+    <button class="btn" id="nextBtn">Next</button>
+  </div>
+</section>
+
+<!-- GAME -->
+<section id="game" class="screen">
+  <div class="head">
+    <div><p class="kicker" id="lvKick">Level 1 of 5</p><h2 id="lvName">Physiological</h2></div>
+    <div class="prog" id="prog" aria-label="Progress"></div>
+  </div>
+  <div class="play">
+    <div class="stage">
+      <div class="bar"><span id="place">Corner cafe</span><span id="hint">Walk: arrow keys or buttons</span></div>
+      <canvas id="cv" width="640" height="360" aria-label="Animated pixel city with Alex"></canvas>
+      <div class="pad"><button class="ghost" id="lBtn" aria-label="Walk left">&larr;</button><button class="ghost" id="rBtn" aria-label="Walk right">&rarr;</button></div>
+    </div>
+    <aside class="panel">
+      <p class="tag" id="dTag" hidden>Dilemma: two needs compete</p>
+      <p class="prompt" id="prompt"></p>
+      <div id="choices" class="choices"></div>
+      <button class="btn" id="lockBtn" disabled>Lock in the vote</button>
+      <div id="res" class="res" hidden></div>
+      <button class="btn" id="goBtn" hidden>Next moment</button>
+    </aside>
+  </div>
+  <div class="needs" id="needs"></div>
+</section>
+
+<!-- END -->
+<section id="end" class="screen">
+  <div class="endl">
+    <p class="kicker">Fifteen moments later</p>
+    <h2 id="endTitle"></h2>
+    <p class="lead" id="endCopy"></p>
+    <p class="body"><b>For managers:</b> a reward that motivates one person can mean nothing to another. Find out what people need right now, then build conditions where they can do meaningful work.</p>
+    <button class="btn" id="againBtn">Play a different life</button>
+  </div>
+  <div class="endr"><h3>What your class prioritised</h3><div id="endBars"></div></div>
+</section>
+</main>
+<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="mq" hidden>
+  <div class="mbox">
+    <p class="kicker">A message from the absent</p>
+    <p class="mq" id="mq">Sometimes your absence is your biggest presence.</p>
+    <p class="mfun">Marked absent today, but still presenting.</p>
+    <p class="mby">Muhammad Tayyab Latif</p>
+    <button class="btn" id="modalClose">Close and continue</button>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
